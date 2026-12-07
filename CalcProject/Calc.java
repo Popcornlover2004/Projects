@@ -1,5 +1,7 @@
 // Name: Sierra Hardy
-// Assignment: Calc class (reverse engineering)
+// Assignment: Calc class, input validation
+
+import java.util.Scanner;
 
 public class Calc {
     private double num1;
@@ -40,6 +42,16 @@ public class Calc {
 
     public double divide() {
         return num1 / num2;
+    }
+
+    public double readNumber(Scanner scan, String prompt) {
+        System.out.println(prompt);
+        while (!scan.hasNextDouble()) {
+            System.out.println("That is not a number. Please try again.");
+            System.out.println(prompt);
+            scan.next();
+        }
+        return scan.nextDouble();
     }
 
     public String toString() {
